@@ -5,4 +5,6 @@ export interface Author{
     lastname: string,
     country: string,
     quantity: number,
+    createdAt?: string,
+    isActive?: boolean,
 }

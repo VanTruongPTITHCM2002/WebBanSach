@@ -21,6 +21,8 @@ import { AdminOrdersComponent } from './admin/orders/orders.component';
 import { AdminOrderdetailComponent } from './admin/orderdetail/orderdetail.component';
 import { AdminInvoiceComponent } from './admin/invoice/invoice.component';
 import { AdminInvoiceDetailComponent } from './admin/invoice-detail/invoice-detail.component';
+import { CheckoutComponent } from './checkout/checkout.component';
+import { CustomerOrdersComponent } from './orders/orders.component';
 
 export const routes: Routes = [
 
@@ -34,6 +36,8 @@ export const routes: Routes = [
         { path: 'auth/signup', component: AuthComponent, title: "Đăng ký" },
         { path: 'category/:id', component: DetailComponent, title: "Danh sách sách" },
         { path: 'book/:id', component: BookComponent, title: "Chi tiết sách" },
+        { path: 'checkout', component: CheckoutComponent, title: "Thanh toán" },
+        { path: 'orders', component: CustomerOrdersComponent, title: "Đơn hàng của tôi" },
     ]
   },
   {

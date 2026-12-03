@@ -9,7 +9,7 @@ import { BookService } from '../../service/book.service';
 import { CookieService } from 'ngx-cookie-service';
 import { CreateCartItem } from '../../entity/Cart';
 import { FormsModule } from '@angular/forms';
-import { showResponseSuccess } from '../response/sweetAlert';
+import { showResponseFailure, showResponseSuccess } from '../response/sweetAlert';
 
 @Component({
   selector: 'app-book',
@@ -59,32 +59,45 @@ export class BookComponent implements OnInit {
   }
 
   addCartBook(book: BookResponse): void {
-    const token = this.cookieService.get('token');
-    if (!token) {
-      this.router.navigate(['/auth/login']);
-    }
-    const username = this.authService.getUsername();
-    const createCartItem: CreateCartItem = {
-      cartDto: {
-        username: username,
-      },
-      bookName: book.title,
-      quantity: this.quantity,
-    };
-    //  console.log(this.quantity);
-    this.addCart = this.cartService
-      .addCart(createCartItem, token)
-      .subscribe((data) => {
-        showResponseSuccess('Thêm vào giỏ hàng thành công');
-        setTimeout(() => window.location.reload(), 3000);
-      });
+    this.addToCart(book, () => {});
   }
 
-  buyBook(book: Book) {
-    const token = this.cookieService.get('token');
-    if (!token) {
+  buyBook(book: BookResponse) {
+    this.addToCart(book, () => this.router.navigate(['/checkout']));
+  }
+
+  private addToCart(book: BookResponse, onSuccess: () => void): void {
+    const username = this.authService.getUsername();
+    if (!username || !this.authService.isAuthenticated) {
       this.router.navigate(['/auth/login']);
+      return;
     }
+
+    if (!book.status || Number(book.stock) < Number(this.quantity)) {
+      showResponseFailure('Sách đã hết hàng hoặc không đủ số lượng');
+      return;
+    }
+
+    const createCartItem: CreateCartItem = {
+      cartDto: { username },
+      bookName: book.title,
+      quantity: Number(this.quantity),
+    };
+
+    this.addCart = this.cartService
+      .addCart(createCartItem, this.cookieService.get('token'))
+      .subscribe({
+        next: (data: any) => {
+          if (data?.success === false || data?.statusCode >= 400) {
+            showResponseFailure(data.message ?? 'Thêm vào giỏ hàng thất bại');
+            return;
+          }
+          showResponseSuccess(data?.message ?? 'Thêm vào giỏ hàng thành công');
+          this.cartService.notifyCartUpdated();
+          onSuccess();
+        },
+        error: () => showResponseFailure('Thêm vào giỏ hàng thất bại'),
+      });
   }
 
   trackByIndex (index: number) {

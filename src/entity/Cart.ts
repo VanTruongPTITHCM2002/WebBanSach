@@ -1,12 +1,13 @@
 export interface CartItem {
-  cartItemId: number;
+  cartItemId: string;
   quantity: number;
   price: number;
   title: string;
+  thumbnail?: string;
 }
 
 export interface Cart{
-    cartId: number;
+    cartId: string;
     createAt: string;
     status: boolean;
     cartItems: CartItem[];
@@ -24,5 +25,5 @@ export interface CreateCartItem{
 }
 
 export interface UpdateCartItem extends CreateCartItem{
-  cartItemId: number;
+  cartItemId: string;
 }

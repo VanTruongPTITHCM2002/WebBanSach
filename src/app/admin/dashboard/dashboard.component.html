@@ -1,127 +1,176 @@
-<div class="row mt-4">
-    <div class="col-md-3">
-        <div class="card card-stats shadow-sm">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h6 class="card-title text-muted">Người dùng</h6>
-                        <h4 class="card-text">{{numberOfUsers}}</h4>
-                    </div>
-                    <i class="fas fa-users fa-2x text-primary"></i>
-                </div>
-            </div>
+<!-- Stat Cards Row -->
+<div class="row g-4 mt-2">
+  <div class="col-xl-3 col-md-6">
+    <div class="card card-stats card-hover-lift h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-uppercase text-muted fw-bold small tracking-wider">Người Dùng</span>
+            <h3 class="fw-extrabold text-dark mt-2 mb-0">{{numberOfUsers | number}}</h3>
+            <span class="badge badge-success-subtle mt-2"><i class="fas fa-arrow-up me-1"></i>Hoạt động</span>
+          </div>
+          <div class="stat-icon-wrapper bg-primary-subtle text-primary">
+            <i class="fas fa-users fa-lg"></i>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="col-md-3">
-        <div class="card card-stats shadow-sm">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h6 class="card-title text-muted">Doanh thu</h6>
-                        <h4 class="card-text">{{revenue | currency: 'VND'}}</h4>
-                    </div>
-                    <i class="fas fa-cash-register fa-2x text-success"></i>
-                </div>
-            </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+    <div class="card card-stats card-hover-lift h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-uppercase text-muted fw-bold small tracking-wider">Doanh Thu</span>
+            <h3 class="fw-extrabold text-dark mt-2 mb-0">{{revenue | currency: 'VND'}}</h3>
+            <span class="badge badge-primary-subtle mt-2"><i class="fas fa-chart-line me-1"></i>Tháng này</span>
+          </div>
+          <div class="stat-icon-wrapper bg-success-subtle text-success">
+            <i class="fas fa-wallet fa-lg"></i>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="col-md-3">
-        <div class="card card-stats shadow-sm">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h6 class="card-title text-muted">Đơn hàng</h6>
-                        <h4 class="card-text">{{orders}}</h4>
-                    </div>
-                    <i class="fas fa-shopping-cart fa-2x text-warning"></i>
-                </div>
-            </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+    <div class="card card-stats card-hover-lift h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-uppercase text-muted fw-bold small tracking-wider">Đơn Hàng</span>
+            <h3 class="fw-extrabold text-dark mt-2 mb-0">{{orders | number}}</h3>
+            <span class="badge badge-warning-subtle mt-2"><i class="fas fa-shopping-bag me-1"></i>Tất cả</span>
+          </div>
+          <div class="stat-icon-wrapper bg-warning-subtle text-warning">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="col-md-3">
-        <div class="card card-stats shadow-sm">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h6 class="card-title text-muted">Số lượng sách đang hoạt động</h6>
-                        <h4 class="card-text">{{booksActive}}</h4>
-                    </div>
-                    <i class="fas fa-chart-line fa-2x text-info"></i>
-                </div>
-            </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+    <div class="card card-stats card-hover-lift h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-uppercase text-muted fw-bold small tracking-wider">Sách Đang Hoạt Động</span>
+            <h3 class="fw-extrabold text-dark mt-2 mb-0">{{booksActive | number}}</h3>
+            <span class="badge badge-primary-subtle mt-2"><i class="fas fa-book-open me-1"></i>Trong kho</span>
+          </div>
+          <div class="stat-icon-wrapper bg-info-subtle text-info">
+            <i class="fas fa-book fa-lg"></i>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
 
-<!-- Chart Section -->
-<div class="row mt-4">
-    <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5 class="card-title">Top 5 cuốn sách bạn chạy tháng {{currentMonth + '/' + currentYear}}</h5>
-                <!-- <canvas id="revenueChart" height="100"></canvas> -->
-                 <table class="table table-bordered">
-                    <thead>
-                        <tr class="text-center">
-                            <th>STT</th>
-                            <th>Tên sách</th>
-                            <th>Số lượng đã bán</th>
-                        </tr>
-                      
-                    </thead>
-
-                    <tbody>
-                    <ng-container *ngIf="bookBestSelling.length > 0; else empty">
-                        <tr *ngFor="let book of bookBestSelling; let i = index">
-                            <td>{{ i + 1 }}</td>
-                            <td>{{ book.title }}</td>
-                            <td>{{ book.totalSold }}</td>
-                        </tr>
-                    </ng-container>
-                    
-                    <ng-template #empty>
-                        <tr>
-                            <td colspan="3" class="text-center">
-                                Không có dữ liệu
-                            </td>
-                        </tr>
-                    </ng-template>
-
-                    </tbody>
-                 </table>
-            </div>
+<!-- Main Content Grid -->
+<div class="row g-4 mt-2">
+  <div class="col-lg-8">
+    <!-- Top Selling Table -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h5 class="fw-bold mb-0">
+          <i class="fas fa-crown text-warning me-2"></i>
+          Top 5 Cuốn Sách Bán Chạy (Tháng {{currentMonth + '/' + currentYear}})
+        </h5>
+      </div>
+      <div class="card-body p-4">
+        <div class="table-responsive rounded-3 border">
+          <table class="table table-custom align-middle mb-0">
+            <thead>
+              <tr>
+                <th style="width: 80px;" class="text-center">#</th>
+                <th>Tên Sách</th>
+                <th class="text-end">Số Lượng Đã Bán</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="bookBestSelling.length > 0; else empty">
+                <tr *ngFor="let book of bookBestSelling; let i = index">
+                  <td class="text-center">
+                    <span class="rank-badge rank-{{i + 1}}">{{ i + 1 }}</span>
+                  </td>
+                  <td class="fw-semibold text-dark">{{ book.title }}</td>
+                  <td class="text-end fw-bold text-primary">{{ book.totalSold | number }} quyển</td>
+                </tr>
+              </ng-container>
+              <ng-template #empty>
+                <tr>
+                  <td colspan="3" class="text-center text-muted py-4">
+                    <i class="fas fa-inbox fa-2x mb-2 d-block opacity-50"></i>
+                    Chưa có dữ liệu bán hàng
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </table>
         </div>
+      </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5 class="card-title">Thống kê nhanh</h5>
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">Đơn hàng hôm nay: 25</li>
-                    <li class="list-group-item">Người dùng mới: 10</li>
-                </ul>
-            </div>
-        </div>
+
+    <!-- Line Chart Container -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h5 class="fw-bold mb-0">
+          <i class="fas fa-chart-line text-primary me-2"></i>
+          Xu Hướng Doanh Thu
+        </h5>
+      </div>
+      <div class="card-body p-4">
+        <c-chart [data]="lineChartData" type="line" (chartRef)="handleChartRef($event)" />
+      </div>
     </div>
-    <div class="mt-4 d-flex gap-3">
-        <div class="card shadow-sm flex-grow-1">
-            <div class="card-header">
-                <div class="card-title fs-5 text-capitalize fw-bold">Biểu đồ doanh thu theo ngày</div>
-            </div>
+  </div>
 
-            <div class="card-body p-4">
-              <c-chart [data]="chartData" type="bar"/>
-            </div>
-        </div>
-
-        <div class="card shadow-sm flex-grow-1">
-  <div class="card-header">
-                <div class="card-title fs-5 text-capitalize fw-bold">Biểu đồ doanh thu theo tháng</div>
-            </div>
-
-            <div class="card-body p-4">
-              <c-chart class="h-100" [data]="chartDateMonth" type="bar"/>
-            </div>
-        </div>
+  <!-- Pie Chart Side -->
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h5 class="fw-bold mb-0">
+          <i class="fas fa-chart-pie text-accent me-2"></i>
+          Phân Phối Tỷ Lệ
+        </h5>
+      </div>
+      <div class="card-body p-4 d-flex align-items-center justify-content-center">
+        <c-chart [data]="pieChartData" type="doughnut" class="w-100"/>
+      </div>
     </div>
+  </div>
 </div>
+
+<!-- Daily & Monthly Charts Grid -->
+<div class="row g-4 mt-2 mb-4">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h5 class="fw-bold mb-0">
+          <i class="fas fa-calendar-day text-success me-2"></i>
+          Doanh Thu Theo Ngày
+        </h5>
+      </div>
+      <div class="card-body p-4">
+        <c-chart [data]="chartData" type="bar"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h5 class="fw-bold mb-0">
+          <i class="fas fa-calendar-alt text-info me-2"></i>
+          Doanh Thu Theo Tháng
+        </h5>
+      </div>
+      <div class="card-body p-4">
+        <c-chart [data]="chartDateMonth" type="bar"/>
+      </div>
+    </div>
+  </div>
+</div>

@@ -27,7 +27,7 @@ export class AdminOrderdetailComponent implements OnInit {
   ngOnInit(): void {
     const orderId = this.route.snapshot.paramMap.get('id');
     this.getOrder = this.orderService
-      .getOrderById(Number(orderId))
+      .getOrderById(orderId!)
       .subscribe((data) => {
         this.order = data.data ?? null;
       });

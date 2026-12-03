@@ -1,28 +1,37 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Component } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
 
-import { CookieService } from 'ngx-cookie-service';
 import { LoginComponent } from "./login/login.component";
 import { SignupComponent } from "./signup/signup.component";
 
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [FormsModule, HttpClientModule, CommonModule, LoginComponent, SignupComponent],
-  providers: [CookieService],
+  imports: [HttpClientModule, CommonModule, LoginComponent, SignupComponent],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'
 })
-export class AuthComponent {
-  constructor(private http:HttpClient,private cookieService: CookieService, private router: Router){}
-  isLoginMode = true; // Chế độ mặc định là đăng nhập
+export class AuthComponent implements OnInit {
+  isLoginMode = true;
 
-  toggleMode() {
-    this.isLoginMode = !this.isLoginMode; // Chuyển đổi giữa đăng nhập và đăng ký
+  constructor(private router: Router) {}
+
+  ngOnInit(): void {
+    this.syncModeWithUrl();
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => this.syncModeWithUrl());
   }
 
+  private syncModeWithUrl(): void {
+    this.isLoginMode = !this.router.url.startsWith('/auth/signup');
+  }
 
+  toggleMode(): void {
+    const target = this.isLoginMode ? '/auth/signup' : '/auth/login';
+    this.router.navigate([target]);
+  }
 }

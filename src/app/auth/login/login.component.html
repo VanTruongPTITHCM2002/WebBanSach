@@ -1,61 +1,93 @@
-<form (ngSubmit)="onSubmit(myForm)" class="form py-5" #myForm="ngForm">
-    <h3 class="title">Đăng nhập</h3>
-    <div class="form-group">
-      <label class="fs-6"
-      [ngClass]="username.invalid && username.touched ?  'text-danger' : ''"
-      >Tên tài khoản
-        <span class="text-danger">*</span>
-      </label>
-      <input
-        type="text"
-        class="form-control"
-        placeholder="Nhập tên tài khoản...."
-        id="exampleInputEmail1"
-        name="username"
-        ngModel
-        required
-        #username="ngModel"
-        autocomplete="username"
-      />
-      <div class="invalid-feedback"
-      
-      *ngIf="isSubmit && username.hasError('required')">
-        Vui lòng nhập tên tài khoản.
-      </div>
+<div class="auth-container d-flex align-items-center justify-content-center py-3 py-sm-4 py-md-5 px-2 px-sm-3 min-vh-100">
+  <div class="auth-card glass-card shadow-lg rounded-4 overflow-hidden p-3 p-sm-4 p-md-5 w-100" style="max-width: 480px;">
+
+    <!-- Brand Header -->
+    <div class="text-center mb-3 mb-md-4">
+      <a routerLink="/" class="d-inline-flex align-items-center gap-2 mb-2 text-decoration-none">
+        <img width="40" height="40" class="d-sm-none" src="/icons8-bookstore-66.png" alt="BookStore Logo">
+        <img width="48" height="48" class="d-none d-sm-inline" src="/icons8-bookstore-66.png" alt="BookStore Logo">
+        <span class="fs-5 fs-sm-4 fw-bold text-dark">BookStore</span>
+      </a>
+      <h4 class="fw-extrabold text-dark mt-2 mb-1 fs-5 fs-md-4">Chào Mừng Trở Lại!</h4>
+      <p class="text-muted small mb-0">Đăng nhập tài khoản để khám phá hàng ngàn đầu sách hay</p>
     </div>
 
-    <div class="form-group">
-      <label class="fs-6">Mật khẩu
-        <span class="text-danger">*</span>
-      </label>
-      <input
-        type="password"
-        class="form-control"
-        id="exampleInputPassword1"
-        placeholder="Nhập mật khẩu..."
-        name="password"
-        ngModel
-        required
-        minlength="1"
-        #password="ngModel"
-        autocomplete="current-password"
-      />
-      <div class="invalid-feedback" *ngIf="isSubmit && password.hasError('required')">
-        Vui lòng nhập mật khẩu.
-      </div>
-    </div>
-    
-   
-    <div class="form-group form-check form-option">
-      <div>
-        <input type="checkbox" class="form-check-input" id="exampleCheck1" name="check" ngModel />
-        <label class="form-check-label" for="exampleCheck1">Lưu thông tin đăng nhập</label>
-      </div>
-      <a class="register-link" (click)="onToggleMode()">Đăng ký tài khoản</a>
-    </div>
+    <!-- Login Form -->
+    <form (ngSubmit)="onSubmit(myForm)" #myForm="ngForm" class="auth-form">
 
-    <div class="btn-login">
-      <button class="btn btn-warning" type="submit"
-      >Đăng nhập</button>
-    </div>
-</form>
+      <!-- Username Field -->
+      <div class="form-group mb-3">
+
+        <label class="form-label fw-semibold small text-dark" [ngClass]="{
+                     'text-danger': isSubmit && username.hasError('required'),
+              'text-dark': !(isSubmit && username.hasError('required'))
+
+        }">
+          Tên Tài Khoản <span class="text-danger">*</span>
+        </label>
+
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-user"></i></span>
+          <input type="text" class="form-control border-start-0 ps-0" placeholder="Nhập tên tài khoản..." id="exampleInputEmail1"
+            [ngClass]="{
+                  'border-danger': isSubmit && username.hasError('required')
+                }" name="username" ngModel required #username="ngModel" autocomplete="username" />
+        </div>
+        <div class="invalid-feedback d-block small mt-1" *ngIf="isSubmit && username.hasError('required')">
+          <i class="fas fa-exclamation-circle me-1"></i>Vui lòng nhập tên tài khoản.
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group mb-3">
+        
+        <label class="form-label fw-semibold small text-dark"
+          [ngClass]="{
+             'text-danger': isSubmit && password.hasError('required'),
+              'text-dark': !(isSubmit && password.hasError('required'))
+          }"
+        >
+          Mật Khẩu <span class="text-danger">*</span>
+        </label>
+       
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-lock"></i></span>
+          <input type="password" class="form-control border-start-0 ps-0" id="exampleInputPassword1"
+            placeholder="Nhập mật khẩu..." 
+              [ngClass]="{
+                  'border-danger': isSubmit && password.hasError('required')
+                }"
+            name="password" ngModel required minlength="1" #password="ngModel"
+            autocomplete="current-password" />
+        </div>
+        <div class="invalid-feedback d-block small mt-1" *ngIf="isSubmit && password.hasError('required')">
+          <i class="fas fa-exclamation-circle me-1"></i>Vui lòng nhập mật khẩu.
+        </div>
+      </div>
+
+      <!-- Options & Register Link -->
+      <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 gap-sm-0 mb-3 mb-md-4">
+        <div class="form-check mb-0">
+          <input type="checkbox" class="form-check-input" id="exampleCheck1" name="check" ngModel />
+          <label class="form-check-label small text-muted" for="exampleCheck1">Ghi nhớ tôi</label>
+        </div>
+        <a class="register-link small fw-bold text-primary text-decoration-none" (click)="onToggleMode()">
+          Tạo tài khoản mới
+        </a>
+      </div>
+
+      <!-- Submit Button -->
+      <button class="btn btn-primary w-100 py-2 py-sm-2.5 fw-bold rounded-3 shadow-sm mb-3" type="submit">
+        Đăng Nhập <i class="fas fa-sign-in-alt ms-1"></i>
+      </button>
+
+      <!-- Back to Home -->
+      <div class="text-center">
+        <a routerLink="/" class="text-muted small text-decoration-none">
+          <i class="fas fa-arrow-left me-1"></i> Quay về trang chủ
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>

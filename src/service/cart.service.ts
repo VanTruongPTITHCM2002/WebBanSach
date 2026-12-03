@@ -3,12 +3,16 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ResponseData } from '../app/response/ResponseData';
 import { Observable } from 'rxjs/internal/Observable';
+import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
 import { Cart } from '../entity/Cart';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CartService {
+  private cartUpdatedSource = new BehaviorSubject<void>(undefined);
+  cartUpdated$ = this.cartUpdatedSource.asObservable();
+
   constructor(private http: HttpClient) {}
 
   getCartByUsername(username: string): Observable<ResponseData<Cart>> {
@@ -17,27 +21,35 @@ export class CartService {
     });
   }
 
-  addCart(createCartItem: CreateCartItem, token: string) {
-    token = 'Bearer ' + token;
-    const headers = new HttpHeaders().set('Authorization', token);
+  addCart(createCartItem: CreateCartItem, token?: string) {
     return this.http.post<any>(
       `http://localhost:5000/cartitems`,
       createCartItem,
       {
-        headers,
+        headers: this.authHeader(token),
+        withCredentials: true,
       },
     );
   }
 
-  updateCart(cartItem: number, updateCartItem: UpdateCartItem, token: string) {
-    token = 'Bearer ' + token;
-    const headers = new HttpHeaders().set('Authorization', token);
+  updateCart(cartId: string, updateCartItem: UpdateCartItem, token?: string) {
     return this.http.patch<any>(
-      `http://localhost:5000/cartitems/${cartItem}`,
+      `http://localhost:5000/cartitems/${cartId}`,
       updateCartItem,
       {
-        headers,
+        headers: this.authHeader(token),
+        withCredentials: true,
       },
     );
+  }
+
+  notifyCartUpdated() {
+    this.cartUpdatedSource.next();
+  }
+
+  private authHeader(token?: string): HttpHeaders {
+    return token
+      ? new HttpHeaders().set('Authorization', `Bearer ${token}`)
+      : new HttpHeaders();
   }
 }

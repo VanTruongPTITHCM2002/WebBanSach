@@ -1,0 +1,8 @@
+.order-card {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.order-card:hover {
+  border-color: #c7d2fe !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08) !important;
+}

@@ -1,14 +1,15 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../../service/user.service';
-import { CurrencyPipe, NgForOf, NgIf } from '@angular/common';
+import { CurrencyPipe, DecimalPipe, NgForOf, NgIf } from '@angular/common';
 import { OrderService } from '../../../service/order.service';
 import { BookService } from '../../../service/book.service';
 import { ChartjsComponent } from '@coreui/angular-chartjs';
 import { InvoiceService } from '../../../service/invoice.service';
+import { ChartData } from 'chart.js';
 @Component({
   selector: 'admin-dashboard',
-  imports: [RouterLink, CurrencyPipe, NgForOf, NgIf, ChartjsComponent],
+  imports: [RouterLink, CurrencyPipe, DecimalPipe, NgForOf, NgIf, ChartjsComponent],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
@@ -25,21 +26,18 @@ export class AdminDashboardComponent implements OnInit {
     title: string;
     totalSold: number;
   }[] = [];
+  revenueLastDay:{
+    order_date: string,
+    total_revenue: number,
+  }[] = [];
+  readonly #destroyRef = inject(DestroyRef);
+  #timeoutID: ReturnType<typeof setTimeout> | undefined = undefined;
   userService = inject(UserService);
   invoiceService = inject(InvoiceService);
   orderService = inject(OrderService);
   bookService = inject(BookService);
 
-  revenueByDayMock = [
-    { date: '2026-01-01', revenue: 1200000 },
-    { date: '2026-01-02', revenue: 1800000 },
-    { date: '2026-01-03', revenue: 950000 },
-    { date: '2026-01-04', revenue: 2100000 },
-    { date: '2026-01-05', revenue: 1750000 },
-    { date: '2026-01-06', revenue: 2600000 },
-    { date: '2026-01-07', revenue: 3000000 },
-  ];
-
+  
   revenueByMonthMock = [
     { month: 'Jan', revenue: 32000000 },
     { month: 'Feb', revenue: 28000000 },
@@ -57,8 +55,18 @@ export class AdminDashboardComponent implements OnInit {
     { status: 'REFUNDED', revenue: 5000000 },
   ];
 
-  labels = this.revenueByDayMock.map((d) => d.date);
-  data = this.revenueByDayMock.map((d) => d.revenue);
+  pieChartData: ChartData = {
+    labels: ['VueJs', 'EmberJs', 'ReactJs', 'Angular'],
+    datasets: [
+      {
+        backgroundColor: ['#41B883', '#E46651', '#00D8FF', '#DD1B16'],
+        data: [40, 20, 80, 10]
+      }
+    ]
+  };
+
+  labels = this.revenueLastDay.map((d) => d.order_date);
+  data = this.revenueLastDay.map((d) => d.total_revenue);
 
   lablesMonth = this.revenueByMonthMock.map((d) => d.month);
   dataMonth = this.revenueByMonthMock.map((d) => d.revenue);
@@ -83,6 +91,47 @@ export class AdminDashboardComponent implements OnInit {
     ],
   };
 
+  lineChartData: ChartData = {
+    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+    datasets: [
+      {
+        label: 'My First dataset',
+        backgroundColor: 'rgba(220, 220, 220, 0.2)',
+        borderColor: 'rgba(220, 220, 220, 1)',
+        pointBackgroundColor: 'rgba(220, 220, 220, 1)',
+        pointBorderColor: '#fff',
+        data: [40, 20, 12, 39, 10, 80, 40]
+      },
+      {
+        label: 'My Second dataset',
+        backgroundColor: 'rgba(151, 187, 205, 0.2)',
+        borderColor: 'rgba(151, 187, 205, 1)',
+        pointBackgroundColor: 'rgba(151, 187, 205, 1)',
+        pointBorderColor: '#fff',
+        data: [50, 12, 28, 29, 7, 25, 60]
+      }
+    ]
+  };
+
+  handleChartRef($chartRef: any) {
+    if ($chartRef) {
+      console.log('handleChartRef', $chartRef);
+      this.#timeoutID = setTimeout(() => {
+        this.lineChartData?.labels?.push('August');
+        this.lineChartData?.datasets[0].data.push(60);
+        this.lineChartData?.datasets[1].data.push(20);
+        $chartRef?.update();
+        this.#timeoutID = undefined;
+      }, 3000);
+    }
+  }
+
+  constructor() {
+    this.#destroyRef.onDestroy(() => {
+      clearTimeout(this.#timeoutID);
+    });
+  }
+
   ngOnInit(): void {
     this.userService.getNumberOfUsers().subscribe((data) => {
       this.numberOfUsers = data.data;
@@ -94,6 +143,10 @@ export class AdminDashboardComponent implements OnInit {
 
     this.orderService.getSumOrders().subscribe((data) => {
       this.orders = data.data;
+    });
+
+    this.orderService.getRevenueLastDay(5).subscribe((data) => {
+      this.revenueLastDay = data.data;
     });
 
     this.bookService.getActiveBooks().subscribe((data) => {

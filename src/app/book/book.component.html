@@ -1,206 +1,204 @@
-<div class="root-container">
-    <div class="main-container mt-3 d-flex">
-      <div class="container-image flex-grow-1 ms-3"> 
-            <div class="row row-cols-1 row-cols-md-4 g-4 p-4 ms-5">
-              <div class="col flex-grow-1">
-                <div class="border-none">
-                    <img [src]="book.thumbnail || 'placeholder-image.svg'" class="img-thumbnail" 
-                    width="600" height="500"
-                    alt="...">
+<div class="book-detail-page pb-5">
+  <div class="container-fluid px-3 px-lg-5 pt-4">
 
-                <div class="d-flex mt-2 flex-wrap gap-2" *ngIf="book.images?.length">
-                    <ng-container *ngFor="let img of book.images; trackBy: trackByIndex">
-                        <img [src]="img" class="img-thumbnail img-custom" width="200" height="200" alt="Book image" />
-                    </ng-container>
-                </div>
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Chi tiết sách</li>
+      </ol>
+    </nav>
 
-                  </div>
+    <div class="card border rounded-3 shadow-xs overflow-hidden">
+      <div class="row g-0">
+
+        <!-- Gallery -->
+        <div class="col-lg-5 gallery-pane p-4">
+          <div class="main-image-wrapper bg-light rounded-3 d-flex align-items-center justify-content-center p-4">
+            <img [src]="book.thumbnail || 'placeholder-image.svg'" class="img-fluid main-image"
+              [alt]="book.title">
           </div>
 
-          <div class="col flex-grow-1">
-                <h1 class="text-capitalize">{{book.title}}</h1>
-                <div class="d-flex gap-5">
-                    <div>
-                        <p>Nhà xuất bản: {{book.publisherName}}</p>
-                        <p>Thể loại: {{book.categoryName}}</p>
-                    </div>
-                
-                    <div>
-                        <p>Tác giả: {{book.authorName}}</p>
-                        <p>Trạng thái: {{book.status ? "Còn hàng" : "Hết hàng"}}</p>
-                    </div>
-                </div>
-
-                <span class="fa fa-star checked"></span>
-                <span class="fa fa-star checked"></span>
-                <span class="fa fa-star checked"></span>
-                <span class="fa fa-star"></span>
-                <span class="fa fa-star"></span>
-
-                <h2 class="mt-2 mb-5">
-                    {{book.price | currency: 'VND'}}
-                </h2>
-
-                <div class="d-flex gap-5 items-center">
-                    <span>Số lượng:</span>
-                    <input id="quantity"   min="1" name="quantity" [(ngModel)] = "quantity" type="number" placeholder="1"
-                    class="input-quantity"
-                    />
-                </div>
-
-
-                <div class="d-flex gap-4 mt-5">
-                    <button class="btn btn-outline-warning btn-custom" (click)="addCartBook(book!)">
-                     <i class="fa fa-cart-plus"></i>   Thêm vào giỏ hàng
-                    </button>
-                    <button class="btn btn-warning btn-custom" (click)="buyBook(book!)">Mua ngay</button>
-                </div>
+          <div class="d-flex flex-wrap gap-2 mt-3" *ngIf="book.images?.length">
+            <img *ngFor="let img of book.images; trackBy: trackByIndex" [src]="img"
+              class="img-thumbnail thumb-img" alt="Ảnh sách">
           </div>
-
-          
-      </div>
-
-    <div class="card card-responsive bg-light card-comment-star p-4">
-        <div>
-            <h5>Đánh giá sản phẩm</h5>
-            <div class="p-4 d-flex gap-3">
-                <div>
-                    <h1>0<sub>/5</sub></h1>
-                    <span class="fa fa-star"></span>
-                    <span class="fa fa-star"></span>
-                    <span class="fa fa-star"></span>
-                    <span class="fa fa-star"></span>
-                    <span class="fa fa-star"></span>
-                    <br />
-                    (0 đánh giá)
-                </div>
-            
-                <div class="w-25">
-                <ul class="list-unstyled">
-                    <li class="d-flex align-items-center mb-2">
-                        <span class="me-2" style="width:60px;">5 sao</span>
-                        <div class="progress flex-grow-1" style="height:8px;">
-                            <div class="progress-bar bg-success" style="width: 0%"></div>
-                        </div>
-                        0%
-                    </li>
-                
-                    <li class="d-flex align-items-center mb-2">
-                        <span class="me-2" style="width:60px;">4 sao</span>
-                        <div class="progress flex-grow-1" style="height:8px;">
-                            <div class="progress-bar bg-primary" style="width: 0%"></div>
-                            
-                        </div>
-                        0%
-                    </li>
-                
-                    <li class="d-flex align-items-center mb-2">
-                        <span class="me-2" style="width:60px;">3 sao</span>
-                        <div class="progress flex-grow-1" style="height:8px;">
-                            <div class="progress-bar bg-info" style="width: 0%"></div>
-                        </div>
-                        0%
-                    </li>
-                
-                    <li class="d-flex align-items-center mb-2">
-                        <span class="me-2" style="width:60px;">2 sao</span>
-                        <div class="progress flex-grow-1" style="height:8px;">
-                            <div class="progress-bar bg-warning" style="width: 0%"></div>
-                        </div>
-                        0%
-                    </li>
-                
-                    <li class="d-flex align-items-center">
-                        <span class="me-2" style="width:60px;">1 sao</span>
-                        <div class="progress flex-grow-1" style="height:8px;">
-                            <div class="progress-bar bg-danger" style="width: 0%"></div>
-                        </div>
-                        0%
-                    </li>
-                </ul>
-                
-                </div>
-
-            <div class="form-floating flex-1 w-75 min-h-1/2">
-
-                <div class="comment-box position-relative">
-                    <textarea class="form-control comment-textarea" 
-                    [(ngModel)]="comment"
-                    placeholder="Nhập bình luận..." rows="3"></textarea>
-                
-                    <button [disabled]="!comment?.trim()" class="btn btn-primary btn-send">
-                        <i class="fa fa-paper-plane"></i>
-                    </button>
-                </div>
-
-
-                <div class="comments mt-4 overflow-y-scroll">
-                
-                    <!-- Bình luận 1 -->
-                    <div class="d-flex mb-4">
-                        <img src="https://i.pravatar.cc/50?img=1" class="rounded-circle me-3" width="50" height="50">
-                        <div>
-                            <div class="fw-bold">Nguyễn Văn A</div>
-                
-                            <!-- sao -->
-                            <div class="text-warning mb-1">
-                                ★★★★★
-                            </div>
-                
-                            <p class="mb-1">
-                                Sản phẩm rất tốt, đóng gói cẩn thận, giao hàng nhanh.
-                            </p>
-                
-                            <small class="text-muted">2 ngày trước</small>
-                        </div>
-                    </div>
-                
-                    <!-- Bình luận 2 -->
-                    <div class="d-flex mb-4 overflow-auto">
-                        <img src="https://i.pravatar.cc/50?img=2" class="rounded-circle me-3" width="50" height="50">
-                        <div>
-                            <div class="fw-bold">Trần Thị B</div>
-                
-                            <div class="text-warning mb-1">
-                                ★★★★☆
-                            </div>
-                
-                            <p class="mb-1">
-                                Hàng ổn trong tầm giá, sẽ ủng hộ lần sau.
-                            </p>
-                
-                            <small class="text-muted">1 tuần trước</small>
-                        </div>
-                    </div>
-                
-                    <!-- Bình luận 3 -->
-                    <div class="d-flex mb-4">
-                        <img src="https://i.pravatar.cc/50?img=3" class="rounded-circle me-3" width="50" height="50">
-                        <div>
-                            <div class="fw-bold">Lê Văn C</div>
-                
-                            <div class="text-warning mb-1">
-                                ★★★☆☆
-                            </div>
-                
-                            <p class="mb-1">
-                                Sản phẩm tạm ổn nhưng giao hơi chậm.
-                            </p>
-                
-                            <small class="text-muted">3 tuần trước</small>
-                        </div>
-                    </div>
-                
-                </div>
-
-               
-            </div>
-
-            </div>
         </div>
-    </div>
-    </div>
-    
-    
-  </div>
 
+        <!-- Info -->
+        <div class="col-lg-7 p-4 p-lg-5">
+          <h3 class="fw-extrabold text-dark mb-3">{{ book.title }}</h3>
+
+          <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+            <div class="text-warning">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+              <i class="far fa-star"></i>
+            </div>
+            <span class="badge badge-custom" [class.badge-success-subtle]="book.status"
+              [class.badge-danger-subtle]="!book.status">
+              <i class="fas" [class.fa-check-circle]="book.status" [class.fa-times-circle]="!book.status"></i>
+              {{ book.status ? 'Còn hàng' : 'Hết hàng' }}
+            </span>
+          </div>
+
+          <div class="price-box mb-4">
+            <span class="fw-extrabold text-primary price-text">{{ book.price | currency: 'VND' }}</span>
+          </div>
+
+          <div class="row g-3 mb-4 info-list">
+            <div class="col-sm-6">
+              <span class="info-label">Tác giả</span>
+              <span class="info-value">{{ book.authorName || 'Đang cập nhật' }}</span>
+            </div>
+            <div class="col-sm-6">
+              <span class="info-label">Nhà xuất bản</span>
+              <span class="info-value">{{ book.publisherName || 'Đang cập nhật' }}</span>
+            </div>
+            <div class="col-sm-6">
+              <span class="info-label">Thể loại</span>
+              <span class="info-value">{{ book.categoryName || 'Đang cập nhật' }}</span>
+            </div>
+            <div class="col-sm-6">
+              <span class="info-label">Kho</span>
+              <span class="info-value">{{ book.stock }} cuốn</span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <label class="fw-semibold text-dark mb-0 text-nowrap" for="quantity">Số lượng</label>
+            <input id="quantity" min="1" name="quantity" [(ngModel)]="quantity" type="number"
+              class="form-control quantity-input text-center" placeholder="1" />
+          </div>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn btn-primary btn-lg rounded-pill px-4 fw-bold shadow-sm" (click)="buyBook(book!)">
+              <i class="fas fa-bolt me-2"></i>Mua Ngay
+            </button>
+            <button class="btn btn-outline-primary btn-lg rounded-pill px-4 fw-bold" (click)="addCartBook(book!)">
+              <i class="fas fa-cart-plus me-2"></i>Thêm Vào Giỏ
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="card border rounded-3 shadow-xs mt-4">
+      <div class="card-header bg-white border-bottom py-3">
+        <h5 class="fw-bold mb-0"><i class="fas fa-star text-warning me-2"></i>Đánh Giá Sản Phẩm</h5>
+      </div>
+      <div class="card-body p-4">
+
+        <div class="row g-4">
+          <!-- Summary -->
+          <div class="col-lg-4">
+            <div class="rating-summary bg-light rounded-3 p-4 text-center h-100">
+              <div class="display-5 fw-extrabold text-dark">0<small class="fs-6 text-muted">/5</small></div>
+              <div class="text-warning mb-2">
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+              <small class="text-muted">(0 đánh giá)</small>
+            </div>
+          </div>
+
+          <!-- Rating bars -->
+          <div class="col-lg-4">
+            <ul class="list-unstyled mb-0 rating-bars">
+              <li class="d-flex align-items-center mb-2">
+                <span class="me-2 small text-muted" style="width:56px;">5 sao</span>
+                <div class="progress flex-grow-1">
+                  <div class="progress-bar bg-success" style="width: 0%"></div>
+                </div>
+                <span class="ms-2 small text-muted" style="width:36px;">0%</span>
+              </li>
+              <li class="d-flex align-items-center mb-2">
+                <span class="me-2 small text-muted" style="width:56px;">4 sao</span>
+                <div class="progress flex-grow-1">
+                  <div class="progress-bar bg-primary" style="width: 0%"></div>
+                </div>
+                <span class="ms-2 small text-muted" style="width:36px;">0%</span>
+              </li>
+              <li class="d-flex align-items-center mb-2">
+                <span class="me-2 small text-muted" style="width:56px;">3 sao</span>
+                <div class="progress flex-grow-1">
+                  <div class="progress-bar bg-info" style="width: 0%"></div>
+                </div>
+                <span class="ms-2 small text-muted" style="width:36px;">0%</span>
+              </li>
+              <li class="d-flex align-items-center mb-2">
+                <span class="me-2 small text-muted" style="width:56px;">2 sao</span>
+                <div class="progress flex-grow-1">
+                  <div class="progress-bar bg-warning" style="width: 0%"></div>
+                </div>
+                <span class="ms-2 small text-muted" style="width:36px;">0%</span>
+              </li>
+              <li class="d-flex align-items-center">
+                <span class="me-2 small text-muted" style="width:56px;">1 sao</span>
+                <div class="progress flex-grow-1">
+                  <div class="progress-bar bg-danger" style="width: 0%"></div>
+                </div>
+                <span class="ms-2 small text-muted" style="width:36px;">0%</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Comment box -->
+          <div class="col-lg-4">
+            <div class="comment-box position-relative">
+              <textarea class="form-control comment-textarea" [(ngModel)]="comment"
+                placeholder="Nhập bình luận của bạn..." rows="4"></textarea>
+              <button [disabled]="!comment?.trim()" class="btn btn-primary btn-send" title="Gửi bình luận">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Comment list -->
+        <div class="comments">
+          <div class="d-flex mb-4">
+            <img src="https://i.pravatar.cc/50?img=1" class="rounded-circle me-3 flex-shrink-0" width="50" height="50" alt="Avatar">
+            <div>
+              <div class="fw-bold text-dark">Nguyễn Văn A</div>
+              <div class="text-warning mb-1 small">★★★★★</div>
+              <p class="mb-1 text-secondary">Sản phẩm rất tốt, đóng gói cẩn thận, giao hàng nhanh.</p>
+              <small class="text-muted">2 ngày trước</small>
+            </div>
+          </div>
+
+          <div class="d-flex mb-4">
+            <img src="https://i.pravatar.cc/50?img=2" class="rounded-circle me-3 flex-shrink-0" width="50" height="50" alt="Avatar">
+            <div>
+              <div class="fw-bold text-dark">Trần Thị B</div>
+              <div class="text-warning mb-1 small">★★★★☆</div>
+              <p class="mb-1 text-secondary">Hàng ổn trong tầm giá, sẽ ủng hộ lần sau.</p>
+              <small class="text-muted">1 tuần trước</small>
+            </div>
+          </div>
+
+          <div class="d-flex">
+            <img src="https://i.pravatar.cc/50?img=3" class="rounded-circle me-3 flex-shrink-0" width="50" height="50" alt="Avatar">
+            <div>
+              <div class="fw-bold text-dark">Lê Văn C</div>
+              <div class="text-warning mb-1 small">★★★☆☆</div>
+              <p class="mb-1 text-secondary">Sản phẩm tạm ổn nhưng giao hơi chậm.</p>
+              <small class="text-muted">3 tuần trước</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

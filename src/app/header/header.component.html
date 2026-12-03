@@ -1,188 +1,113 @@
-<nav class="navbar-container">
-    <nav class="navbar bg-warning navbar-container-son">
-      <ul class="navbar-nav d-flex flex-row justify-content-between align-items-center w-100 ms-3">
-        <li class="nav-item flex-grow-1">
-          <a class="nav-link" routerLink="/">
-            <img width="100" height="70" src="/icons8-bookstore-66.png" alt="Trang chủ">
-          </a>
-        </li>
-        <li class="nav-item flex-grow-1 mx-2">
-        <div class="position-relative search-box">
-          <input type="text" class="form-control search-input p-2.5" placeholder="Tìm kiếm sách..." [(ngModel)]="txtSearch"
-            (input)="onSearch()" autocomplete="off" />
-        
-          <ul class="list-group search-suggest" *ngIf="titles.length">
-            <li class="list-group-item list-group-item-action"
-                (click) ="txtSearch = title"
-            *ngFor="let title of titles">
-              {{ title }}
+<header class="app-header sticky-top">
+  <nav class="navbar navbar-expand-lg border-bottom bg-white py-2.5 px-3 px-lg-5 shadow-xs">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-3">
+
+      <!-- Brand Logo & Name -->
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none m-0" routerLink="/">
+        <img width="42" height="42" src="/icons8-bookstore-66.png" alt="BookStore Logo" class="brand-logo">
+        <span class="brand-name fw-extrabold text-dark fs-5 tracking-tight">BookStore</span>
+      </a>
+
+      <!-- Search Input Container -->
+      <div class="search-container flex-grow-1 mx-3 mx-lg-5" style="max-width: 600px;">
+        <div class="position-relative">
+          <i class="fas fa-search search-icon text-muted"></i>
+          <input type="text" class="form-control search-input ps-5 pe-3" placeholder="Tìm kiếm theo tên sách, tác giả..." [(ngModel)]="txtSearch" (input)="onSearch()" autocomplete="off" />
+
+          <ul class="list-group search-suggest shadow-md" *ngIf="titles.length">
+            <li class="list-group-item list-group-item-action d-flex align-items-center gap-2 py-2 px-3" (click)="txtSearch = title" *ngFor="let title of titles">
+              <i class="fas fa-book text-primary small"></i>
+              <span>{{ title }}</span>
             </li>
           </ul>
         </div>
+      </div>
 
-        </li>
+      <!-- Right Action Items -->
+      <div class="d-flex align-items-center gap-2 gap-md-3">
 
-        <li class="nav-item">
-          <div class="dropdown notification-dropdown">
-  <button
-    class="btn btn-warning position-relative  notification-btn"
-    data-bs-toggle="dropdown"
-    aria-expanded="false"
-  >
-    <span class="d-flex flex-column align-items-center">
-      <i class="fa-solid fa-bell">
-    
-      </i>
-    
-      <span class="fs-6">Thông báo</span>
-    </span>
-   
+        <!-- Cart Offcanvas Trigger -->
+        <button type="button" class="btn btn-icon-round position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling" title="Giỏ hàng" (click)="getCartsUsername()">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge bg-primary rounded-pill icon-badge" *ngIf="cart?.cartItems?.length">
+            {{ cart?.cartItems?.length }}
+          </span>
+        </button>
 
-    <!-- Badge: chỉ hiện khi có thông báo -->
-    <span
-      class="badge bg-danger notification-badge"
-      *ngIf="notifications.length > 0"
-    >
-      {{ notifications.length }}
-    </span>
-  </button>
-
-  <ul class="dropdown-menu dropdown-menu-end notification-menu">
-
-    <!-- Header -->
-    <li class="dropdown-header fw-bold">
-      Thông báo
-    </li>
-
-    <!-- ================== CÓ THÔNG BÁO ================== -->
-    <ng-container *ngIf="notifications.length > 0; else emptyNotify">
-      <li
-        *ngFor="let notify of notifications"
-      >
-        <a class="dropdown-item notification-item" href="#">
-          <i
-            class="fa-solid"
-          
-          ></i>
-
-          <div class="flex-grow-1">
-            <div class="fw-semibold">
-              <!-- {{ notify.title }} -->
-            </div>
-            <small class="text-muted">
-              <!-- {{ notify.content }} -->
-            </small>
+        <!-- User Authentication State -->
+        <div class="user-auth-area">
+          <!-- Logged in State -->
+          <div *ngIf="isAuthenticated" class="dropdown">
+            <img src="/icons8-avatar-48.png" class="user-avatar-img dropdown-toggle" alt="Avatar" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+            <ul class="dropdown-menu dropdown-menu-end shadow-md border-0 mt-2 py-2" aria-labelledby="userMenu">
+              <li><a class="dropdown-item py-2 px-3 small" routerLink="/orders"><i class="fas fa-receipt me-2 text-primary"></i>Đơn hàng của tôi</a></li>
+              <li><a class="dropdown-item py-2 px-3 small" href="#"><i class="fas fa-user-circle me-2 text-primary"></i>Tài khoản</a></li>
+              <li><a class="dropdown-item py-2 px-3 small" href="#"><i class="fas fa-cog me-2 text-secondary"></i>Cài đặt</a></li>
+              <li><hr class="dropdown-divider my-1"></li>
+              <li><a class="dropdown-item py-2 px-3 small text-danger" href="#" (click)="logout()"><i class="fas fa-sign-out-alt me-2"></i>Đăng xuất</a></li>
+            </ul>
           </div>
 
-          <small class="text-muted">
-            <!-- {{ notify.time }} -->
-          </small>
-        </a>
-      </li>
-
-      <li><hr class="dropdown-divider"></li>
-
-      <li class="text-center">
-        <a href="#" class="dropdown-item text-primary">
-          Xem tất cả
-        </a>
-      </li>
-    </ng-container>
-
-    <!-- ================== KHÔNG CÓ THÔNG BÁO ================== -->
-    <ng-template #emptyNotify>
-      <li class="text-center text-muted p-4">
-        <i class="fa-regular fa-bell-slash fs-4 mb-2"></i>
-        <div>Không có thông báo</div>
-      </li>
-    </ng-template>
-
-  </ul>
-</div>
-
-        </li>
-
-        <li class="nav-item">
-          <button type="button" class="btn btn-warning" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
-            <span class="d-flex flex-column align-items-center gap-1">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span>
-              Giỏ hàng
-            </span>
-            </span>
-          
-          </button>
-
-           <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
-        <div class="offcanvas-header">
-          <h5 class="offcanvas-title" id="offcanvasScrollingLabel">Giỏ hàng</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-          <div *ngIf="isAuthenticated">
-              <ul *ngFor="let item of cart?.cartItems; let i = index" class="list-unstyled">
-                <li class="row mb-4 d-flex justify-content-between align-items-center">
-                  <hr class="my-4">
-                  <div class="col-md-2 col-lg-2 col-xl-2">
-                        <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img5.webp" class="img-fluid rounded-3" alt="Cotton T-shirt">
-                  </div>
-                  <div class="col-md-3 col-lg-3 col-xl-3">
-                        <h6 class="text-muted"> {{ item.title }}</h6>
-                        <!-- <h6 class="mb-0">Cotton T-shirt</h6> -->
-                      </div>
-
-                  <div class="col-md-3 col-lg-3 col-xl-3 d-flex">
-                            <input id="quantity" title="quantity" min="0" name="quantity" [(ngModel)]="item.quantity" (ngModelChange)="updateTotal(item)" type="number" class="form-control">
-                      </div>
-
-                      <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1 ms-2">
-                        <h6 class="mb-0">{{ item.price | currency: 'VND' }}</h6>
-                      </div>
-                  
-                      <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                        <a title="deleteItem" href="#!" class="text-muted"><i class="fa fa-times" aria-hidden="true"></i></a>
-                      </div>
-                </li>
-              </ul>
-              <p class="float-end">Tổng tiền: {{total | currency: 'VND'}} </p>
-            </div> 
-            <!-- <p *ngIf="!isUser()">Vui lòng đăng nhập</p> -->
-            <div *ngIf="!isUser()" class="login-box text-center">
-              <i class="fa-solid fa-circle-user mb-2"></i>
-              <p class="mb-2">Bạn cần đăng nhập để sử dụng chức năng này</p>
-              <button class="btn btn-outline-primary btn-sm">
-                Đăng nhập
-              </button>
-            </div>
-
-          </div>
-        </div>
-        </li>
-
-
-        <li class="nav-item">
-          <img *ngIf="isUser()" src="/icons8-avatar-48.png" class="avatar dropdown-toggle"
-            alt="ảnh đại diện" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-            <li><a class="dropdown-item" href="#">Quản lý tài khoản</a></li>
-            <li><a class="dropdown-item" href="#">Cài đặt</a></li>
-            <li><a class="dropdown-item" href="#" (click)="logout()">Đăng xuất</a></li>
-          </ul>
-          
-          <a *ngIf="!isUser()" class="nav-link btn btn-warning p-2" routerLink="/auth/login"
-          (click) = "isClickFormLogin()"
-          >
-
-            <span class="d-flex flex-column align-items-center gap-1">
-              <i class="fa-solid fa-user"></i>
-              <span>
-                Đăng nhập
-              </span>
-            </span>
-         
+          <!-- Not Logged in State -->
+          <a *ngIf="!isAuthenticated" class="btn btn-primary px-3.5 py-2 text-nowrap rounded-pill fw-bold d-flex align-items-center gap-2 shadow-xs" routerLink="/auth/login" (click)="isClickFormLogin()">
+            <i class="fas fa-user"></i>
+            <span>Đăng Nhập</span>
           </a>
-        </li>
-      </ul>
-    </nav>
+        </div>
+
+      </div>
+    </div>
   </nav>
+
+  <!-- Offcanvas Shopping Cart (kept outside .navbar so Bootstrap does not render it inline) -->
+  <div class="offcanvas offcanvas-end border-0 shadow-lg" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+    <div class="offcanvas-header border-bottom py-3">
+      <h5 class="offcanvas-title fw-bold text-dark d-flex align-items-center gap-2" id="offcanvasScrollingLabel">
+        <i class="fas fa-shopping-bag text-primary"></i>Giỏ Hàng Của Bạn
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body p-4">
+      <div *ngIf="isAuthenticated">
+        <div *ngFor="let item of cart?.cartItems; let i = index" class="cart-item-card p-3 mb-3 bg-light rounded-3">
+          <div class="row align-items-center g-2">
+            <div class="col-3">
+              <img [src]="item.thumbnail || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=200&q=80'" class="img-fluid rounded-2 shadow-xs" alt="Book cover">
+            </div>
+            <div class="col-6">
+              <h6 class="fw-bold mb-1 text-truncate" title="{{ item.title }}">{{ item.title }}</h6>
+              <span class="text-primary fw-bold">{{ item.price | currency: 'VND' }}</span>
+            </div>
+            <div class="col-3 text-end">
+              <input id="quantity-{{i}}" title="Số lượng" min="1" name="quantity" [(ngModel)]="item.quantity" (ngModelChange)="updateTotal(item)" type="number" class="form-control form-control-sm text-center">
+            </div>
+          </div>
+        </div>
+        <div class="border-top pt-3 mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted fw-semibold">Tổng thanh toán:</span>
+            <h4 class="fw-extrabold text-primary mb-0">{{total | currency: 'VND'}}</h4>
+          </div>
+          <a routerLink="/checkout" data-bs-dismiss="offcanvas"
+             class="btn btn-primary w-100 py-2.5 fw-bold shadow-xs"
+             [class.disabled]="!cart?.cartItems?.length">
+            Thanh Toán Ngay <i class="fas fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Unauthenticated State Prompt inside Cart -->
+      <div *ngIf="!isAuthenticated" class="login-prompt-box text-center py-5 px-3">
+        <div class="empty-icon-wrapper mb-3 mx-auto bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;">
+          <i class="fas fa-lock fa-2x text-muted opacity-75"></i>
+        </div>
+        <h6 class="fw-bold text-dark mb-2">Chưa Đăng Nhập</h6>
+        <p class="text-muted small mb-4">Vui lòng đăng nhập để xem thông tin giỏ hàng và đặt sách nhanh chóng.</p>
+        <a class="btn btn-primary px-4 py-2 fw-semibold rounded-pill w-100 shadow-xs" routerLink="/auth/login" data-bs-dismiss="offcanvas">
+          Đăng Nhập Ngay
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

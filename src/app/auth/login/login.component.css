@@ -1,58 +1,58 @@
-.form {
-    width: 100%;
-    min-width: 500px; /* Đặt chiều rộng tối đa của form */
-    padding: 20px;
-    margin: 50px auto; /* Canh giữa form */
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background-color: #fff;
-    font-size: 13px;
+.auth-container {
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+@media (max-width: 576px) {
+  .auth-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+  }
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.input-group-text {
+  border-color: #cbd5e1;
+}
+
+.form-control {
+  border-color: #cbd5e1;
+  padding: 0.65rem 0.85rem;
+}
+
+@media (max-width: 576px) {
+  .form-control {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
   }
 
-  .title{
-      text-align: center;
-      font-size: 30px;
-      font-weight: bold;
-      color:orange;
+  .input-group-text {
+    padding: 0.55rem 0.75rem;
   }
+}
 
-  .form-group{
-    margin-bottom: 10px;
-  }
+.form-control:focus {
+  box-shadow: none;
+  border-color: #4f46e5;
+}
 
-  .form-option{
-    display: flex;
-    justify-content: space-between;
-  }
+.input-group:focus-within .input-group-text {
+  border-color: #4f46e5;
+  color: #4f46e5 !important;
+}
 
-  .btn-login{
-    display: flex;
-    justify-content: center;
-  }
+.register-link {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
 
-  .register-link {
-    color: blue; /* Màu sắc của liên kết, thay đổi theo yêu cầu */
-    text-decoration: underline; /* Gạch dưới liên kết */
-    font-size: 16px; /* Kích thước chữ, thay đổi theo yêu cầu */
-    cursor: pointer;
-  }
-
-  .invalid-feedback {
-    display: block;
-    color: #dc3545; /* Màu đỏ cho thông báo lỗi */
-  }
-
-  input[type="text"],
-  input[type="password"] {
-    padding: 10px;
-    margin-top: 5px;
-    margin-bottom: 10px;
-    border: 2px solid rgb(224, 224, 72);
-    border-radius: 4px;
-    box-sizing: border-box;
-  }
-
-  input.ng-touched.ng-invalid ~ .invalid-feedback {
-    display: block;
-  }
+.register-link:hover {
+  color: #4338ca !important;
+  text-decoration: underline !important;
+}

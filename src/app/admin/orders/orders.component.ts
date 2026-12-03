@@ -31,7 +31,7 @@ export class AdminOrdersComponent implements OnInit {
   size: number = 5;
   isLastPage: boolean = false;
   txtSearch: string = '';
-  editOrderId: number | null = null;
+  editOrderId: string | null = null;
   originalStatus: number | null = null;
   editedStatus: number | null = null;
   updateOrderSub: Subscription;
@@ -104,7 +104,7 @@ export class AdminOrdersComponent implements OnInit {
     this.editedStatus = null;
   }
 
-  update(orderId: number) {
+  update(orderId: string) {
     this.updateOrderSub?.unsubscribe();
     this.updateOrderSub = this.orderService
       .updateOrder(orderId, this.editedStatus!)

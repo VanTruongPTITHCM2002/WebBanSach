@@ -36,19 +36,19 @@
       <table class="table table-hover align-middle mb-0 text-center">
         <thead class="table-light text-nowrap">
           <tr>
-            <th>Mã</th>
             <th>Họ</th>
             <th>Tên</th>
             <th>Quốc tịch</th>
             <th>Số sách</th>
+            <th>Ngày tạo</th>
+            <th>Trạng thái</th>
             <th>Hành động</th>
           </tr>
         </thead>
 
         <tbody>
           <tr *ngFor="let author of authors">
-            <td>{{ author.id }}</td>
-            <td class="fw-semibold">{{ author.firstname }}</td>
+            <td>{{ author.firstname }}</td>
             <td>{{ author.lastname }}</td>
             <td>{{ author.country }}</td>
             <td>
@@ -57,32 +57,29 @@
               </span>
             </td>
 
-            <!-- Actions: 3 chấm -->
             <td>
-              <div class="dropdown">
-                <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
-                  <i class="fa-solid fa-ellipsis-vertical"></i>
-                </button>
+              <span class="badge bg-secondary p-2">
+                 {{author.createdAt | date: 'dd/MM/yyyy | h:mm:a'}}
+              </span>
+             
+            </td>
+            <td>
+              <span class="badge p-2" [ngClass]="author.isActive ? 'bg-success' : 'bg-secondary'">
+                {{ author.isActive ? 'Hoạt động' : 'Không hoạt động' }}
+              </span>
+            </td>
 
-                <ul class="dropdown-menu shadow-sm">
-                  <li>
-                    <button class="dropdown-item text-warning" data-bs-toggle="modal" data-bs-target="#updateModal"
-                      (click)="handleUpdate(author)">
-                      <i class="fas fa-edit me-2"></i>Sửa
-                    </button>
-                  </li>
-
-                  <li>
-                    <hr class="dropdown-divider">
-                  </li>
-
-                  <li>
-                    <button class="dropdown-item text-danger" (click)="handleDelete(author.id)">
-                      <i class="fas fa-trash-alt me-2"></i>Xóa
-                    </button>
-                  </li>
-                </ul>
-              </div>
+            <!-- Actions: 3 chấm -->
+            <td class="d-flex justify-content-center gap-2">
+              <button class="btn btn-warning rounded" data-bs-toggle="modal" data-bs-target="#updateModal"
+                (click)="handleUpdate(author)">
+                <i class="fas fa-edit me-2"></i>Sửa
+              </button>
+            
+              <button class="btn btn-danger rounded" (click)="handleDelete(author.id)">
+                <i class="fas fa-trash-alt me-2"></i>Xóa
+              </button>
+            
             </td>
           </tr>
         </tbody>

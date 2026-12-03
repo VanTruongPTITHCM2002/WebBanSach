@@ -31,10 +31,11 @@ import { enviroment } from '../../../enviroment';
   styleUrl: './login.component.css',
 })
 export class AdminLoginComponents implements OnInit {
-  // rememberMe: boolean = false;
   @ViewChild('username') usernameModel!: NgModel;
   @ViewChild('rememberMe') rememberMeModel!: NgModel;
   @ViewChild('password') passwordModel!: NgModel;
+
+  isEyeSlash: boolean = false;
 
   constructor(private http: HttpClient, private router: Router) {}
   ngOnInit(): void {
@@ -53,13 +54,16 @@ export class AdminLoginComponents implements OnInit {
     }
   }
 
+  handleEyeSlash () {
+    this.isEyeSlash = !this.isEyeSlash;
+  }
+
   onSubmit(form: NgForm) {
     if (!form.valid) {
       form.control.markAllAsTouched();
       return;
     }
     let { username, password, rememberMe } = form.value;
-    // console.log('Remember Me: ', rememberMe);
     rememberMe = rememberMe ? true : false;
     this.http
       .post(

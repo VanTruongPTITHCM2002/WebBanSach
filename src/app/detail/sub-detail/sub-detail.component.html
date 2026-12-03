@@ -1,33 +1,30 @@
-<div class="bg-light p-3">
-       <hr class="my-4">
-       <div class="detail-price">
-          <h6>Giá</h6>
-  <div class="d-flex gap-2 align-items-center"
-       *ngFor="let range of priceRanges">
-    <input type="radio" name="price" [value]="range" [(ngModel)]="selectedPrice" 
-    (ngModelChange)="selectedPriceChange.emit($event)"
-    (change)="handleSort()" title="Giá">
+<div class="filter-body p-3">
+  <!-- Price -->
+  <div class="filter-section">
+    <h6 class="filter-title"><i class="fas fa-tags me-2 text-primary"></i>Khoảng giá</h6>
+    <div class="filter-option" *ngFor="let range of priceRanges">
+      <input class="form-check-input mt-0" type="radio" name="price" [id]="'price-' + range.min" [value]="range"
+        [(ngModel)]="selectedPrice" (ngModelChange)="selectedPriceChange.emit($event)" (change)="handleSort()"
+        title="Lọc theo giá">
+      <label class="form-check-label small" [for]="'price-' + range.min">{{ range.label }}</label>
+    </div>
+  </div>
 
-    <p class="mb-0">
-      {{ range.label }}
-    </p>
-  </div>        </div>
+  <hr class="my-3">
 
-        <hr class="my-4">
-        <h6>Nhà xuất bản</h6>
-        <div class="detai-publish" *ngFor="let publisher of publishers">
-            <div class="d-flex gap-2 align-items-center">
-                    <input type="radio" name="publisher" [value]="publisher.publisherId" 
-                    [(ngModel)]="selectedPublisher" (change)="handleSort()"
-                    (ngModelChange)="selectedPublisherChange.emit($event)"
-                    id="" title="Nhà xuất bản">
-                    <p class="mb-0">{{publisher.name}}</p>
-            </div>
-        </div>
+  <!-- Publisher -->
+  <div class="filter-section">
+    <h6 class="filter-title"><i class="fas fa-building me-2 text-primary"></i>Nhà xuất bản</h6>
+    <div class="filter-option" *ngFor="let publisher of publishers">
+      <input class="form-check-input mt-0" type="radio" name="publisher" [id]="'pub-' + publisher.publisherId"
+        [value]="publisher.publisherId" [(ngModel)]="selectedPublisher" (change)="handleSort()"
+        (ngModelChange)="selectedPublisherChange.emit($event)" title="Lọc theo nhà xuất bản">
+      <label class="form-check-label small" [for]="'pub-' + publisher.publisherId">{{ publisher.name }}</label>
+    </div>
+    <div *ngIf="publishers.length === 0" class="text-muted small">Đang tải nhà xuất bản...</div>
+  </div>
 
-        <div class="text-end">
-            <button class="p-1 btn btn-secondary" (click)="clearFilter()">
-              <i class="fa fa-filter-circle-xmark"></i>  Xóa bộ lọc
-            </button>
-        </div>
+  <button class="btn btn-secondary w-100 mt-3 btn-sm fw-semibold" (click)="clearFilter()">
+    <i class="fas fa-filter-circle-xmark me-1"></i> Xóa bộ lọc
+  </button>
 </div>

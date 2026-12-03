@@ -1,6 +1,7 @@
 export interface OrderDetail {
-    orderdetailId: number,
+    orderdetailId: string,
     image: string,
+    thumbnail?: string,
     title: string,
     quantity: number,
     price: number,

@@ -1,0 +1,125 @@
+<div class="orders-page pb-5">
+  <div class="container-fluid px-3 px-lg-5 pt-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Đơn hàng của tôi</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+      <div>
+        <h3 class="fw-extrabold text-dark mb-1">Đơn Hàng Của Tôi</h3>
+        <p class="text-muted small mb-0">Theo dõi trạng thái và chi tiết các đơn sách đã đặt</p>
+      </div>
+      <a routerLink="/" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+        <i class="fas fa-book-open me-1"></i> Tiếp tục mua sách
+      </a>
+    </div>
+
+    <div *ngIf="loading" class="card border rounded-3 shadow-xs p-5 text-center text-muted">
+      <div class="spinner-border text-primary mb-3" role="status"></div>
+      Đang tải đơn hàng...
+    </div>
+
+    <div *ngIf="!loading && orders.length === 0"
+         class="card border rounded-3 shadow-xs text-center py-5 px-3">
+      <i class="fas fa-receipt fa-3x text-muted opacity-50 mb-3"></i>
+      <h5 class="fw-bold text-dark">Bạn chưa có đơn hàng nào</h5>
+      <p class="text-muted small mb-4">Những cuốn sách bạn đặt sẽ xuất hiện tại đây.</p>
+      <a routerLink="/" class="btn btn-primary rounded-pill px-4 fw-semibold align-self-center">
+        Mua sách ngay
+      </a>
+    </div>
+
+    <div class="row g-3" *ngIf="!loading && orders.length">
+      <div class="col-12" *ngFor="let order of orders">
+        <div class="card border rounded-3 shadow-xs order-card">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+              <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <span class="badge bg-light text-dark border font-monospace">
+                    #{{ order.orderId }}
+                  </span>
+                  <span class="badge px-2.5 py-1.5"
+                        [style.backgroundColor]="getStatus(order.status).color"
+                        style="color: #fff;">
+                    {{ getStatus(order.status).label }}
+                  </span>
+                </div>
+                <small class="text-muted">
+                  <i class="far fa-clock me-1"></i>
+                  {{ order.orderDate | date: 'dd/MM/yyyy HH:mm' }}
+                </small>
+              </div>
+
+              <div class="text-end">
+                <small class="text-muted d-block">Tổng thanh toán</small>
+                <span class="fw-extrabold text-primary fs-5">
+                  {{ order.totalAmount | currency: 'VND' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3 pt-3 border-top">
+              <div class="d-flex flex-wrap gap-4 small text-muted">
+                <span><i class="fas fa-credit-card me-1"></i>{{ getPayment(order.methodPay) }}</span>
+                <span *ngIf="order.customerName"><i class="fas fa-user me-1"></i>{{ order.customerName }}</span>
+                <span *ngIf="order.phone"><i class="fas fa-phone me-1"></i>{{ order.phone }}</span>
+              </div>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3"
+                      (click)="toggleDetails(order)">
+                {{ expandedOrderId === order.orderId ? 'Ẩn chi tiết' : 'Xem chi tiết' }}
+                <i class="fas ms-1"
+                   [class.fa-chevron-up]="expandedOrderId === order.orderId"
+                   [class.fa-chevron-down]="expandedOrderId !== order.orderId"></i>
+              </button>
+            </div>
+
+            <div *ngIf="expandedOrderId === order.orderId" class="mt-3 pt-3 border-top">
+              <div *ngIf="loadingDetailsId === order.orderId" class="text-center text-muted py-3">
+                <span class="spinner-border spinner-border-sm me-2"></span>Đang tải chi tiết...
+              </div>
+              <div *ngIf="loadingDetailsId !== order.orderId && order.orderdetails?.length === 0"
+                   class="text-center text-muted small py-2">
+                Không có chi tiết cho đơn hàng này.
+              </div>
+              <div *ngIf="order.orderdetails?.length" class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Sách</th>
+                      <th class="text-center">Số lượng</th>
+                      <th class="text-end">Đơn giá</th>
+                      <th class="text-end">Thành tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let detail of order.orderdetails">
+                      <td>
+                        <div class="d-flex align-items-center gap-2">
+                          <img [src]="detail.image || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=200&q=80'"
+                               width="40" height="54" class="rounded-2 object-fit-cover" alt="{{ detail.title }}">
+                          <span class="fw-semibold text-dark">{{ detail.title }}</span>
+                        </div>
+                      </td>
+                      <td class="text-center">{{ detail.quantity }}</td>
+                      <td class="text-end">{{ detail.price | currency: 'VND' }}</td>
+                      <td class="text-end fw-semibold">
+                        {{ detail.price * detail.quantity | currency: 'VND' }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div *ngIf="order.address" class="small text-muted mt-2">
+                <i class="fas fa-location-dot me-1"></i>Giao đến: {{ order.address }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -3,7 +3,7 @@ import { AuthorService } from '../../../service/author.service';
 import { Author } from '../../../entity/Author';
 import { Subscription } from 'rxjs';
 import { FormsModule, NgForm } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import {
   showResponseFailure,
   showResponseSuccess,
@@ -14,7 +14,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'admin-authors',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, DatePipe],
   templateUrl: './authors.component.html',
   styleUrl: './authors.component.css',
 })

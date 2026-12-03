@@ -1,0 +1,38 @@
+.filter-body {
+  background: #ffffff;
+}
+
+.filter-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+  margin-bottom: 0.65rem;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.filter-option .form-check-input,
+.filter-option .form-check-label {
+  cursor: pointer;
+}
+
+.filter-option .form-check-input:checked {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.filter-option .form-check-label {
+  color: #475569;
+  transition: color 0.15s ease;
+}
+
+.filter-option:hover .form-check-label {
+  color: #4f46e5;
+}

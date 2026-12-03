@@ -1,39 +1,59 @@
-.container-image{
-    width: 100%;
-    min-height: 100vh;
-    background-color: #fff;
-    padding:5px;
-    margin-right: 10px;
+.book-detail-page {
+  background: var(--color-bg-main, #f4f6f9);
 }
 
-.checked {
-    color: orange;
-  }
-
-  .input-quantity{
-    text-align: center;
-    height: 2rem;
-  }
-
-.comments {
-  max-height: 100px;
-  padding-right: 8px;
+.main-image-wrapper {
+  min-height: 380px;
 }
 
-.comments::-webkit-scrollbar {
-    width: 6px;
-}
-.comments::-webkit-scrollbar-thumb {
-    background-color: #ccc;
-    border-radius: 4px;
+.main-image {
+  max-height: 380px;
+  object-fit: contain;
 }
 
-.btn-custom {
-  min-width: 190px;
+.thumb-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.card-comment-star {
-  max-height: 100vh;
+.thumb-img:hover {
+  border-color: #4f46e5;
+  transform: translateY(-2px);
+}
+
+.info-list .info-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  margin-bottom: 0.15rem;
+}
+
+.info-list .info-value {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.price-text {
+  font-size: 2rem;
+}
+
+.quantity-input {
+  width: 96px;
+}
+
+.rating-summary {
+  border: 1px solid #e2e8f0;
+}
+
+.rating-bars .progress {
+  height: 8px;
+  border-radius: 999px;
 }
 
 .comment-box {
@@ -50,20 +70,26 @@
   position: absolute;
   bottom: 10px;
   right: 10px;
-
   width: 42px;
   height: 42px;
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 0;
 }
 
-.img-custom:hover {
-  border-color: blue;
-  cursor: pointer;
+.comments {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 8px;
 }
-  
+
+.comments::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}

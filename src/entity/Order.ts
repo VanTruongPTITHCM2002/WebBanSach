@@ -1,14 +1,17 @@
 import { OrderDetail } from "./OrderDetail";
 
 export interface Order{
-    orderId: number,
+    orderId: string,
     username: string;
     fullName: string
     orderdetails?: OrderDetail[];
     orderDate: Date,
     totalAmount: number,
     methodPay: string,
-    status: number
+    status: number,
+    customerName?: string,
+    phone?: string,
+    address?: string
 }
 
 export interface CreateOrderDto {

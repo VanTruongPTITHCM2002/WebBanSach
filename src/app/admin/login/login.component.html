@@ -1,4 +1,4 @@
-<section class="login-section">
+<section class="login-section bg-primary bg-gradient">
   <div class="container-fluid">
     <div class="row h-100 d-flex justify-content-center align-items-center">
       <!-- Left side - Branding -->
@@ -29,18 +29,14 @@
               for="username">Tên đăng nhập
                 <span class="text-danger">*</span>
               </label>
-              <div class="input-wrapper">
-                <i class="fas fa-user input-icon"></i>
-                <input 
-                  type="text" 
-                  name="username" 
-                  id="username" 
-                  ngModel 
-                  #username="ngModel" 
-                  class="form-control form-control-lg"
+              <div class="input-group">
+                <span class="input-group-text p-3">
+                  <i class="fas fa-user text-primary"></i>
+                </span>
+                <input type="text" name="username" id="username" ngModel #username="ngModel" class="form-control form-control-lg"
                   placeholder="Nhập tên tài khoản..."
-                  [ngClass]="username.invalid && username.touched ? 'border border-danger bg-opacity-10' :''"
-                  required />
+                  [ngClass]="username.invalid && username.touched ? 'border border-danger bg-opacity-10' :''" required />
+              
               </div>
               <div *ngIf="username.invalid && username.touched" class="invalid-feedback d-block mt-2">
                 <i class="fas fa-exclamation-circle me-1"></i>Vui lòng nhập tên tài khoản
@@ -55,10 +51,13 @@
                Mật khẩu
               <span class="text-danger">*</span>
               </label>
-              <div class="input-wrapper">
-                <i class="fas fa-lock input-icon"></i>
+              <div class="input-group">
+                <span class="input-group-text p-3">
+                  <i class="fas fa-lock text-primary"></i>
+                </span>
+                
                 <input 
-                  type="password" 
+                  [type]="isEyeSlash ? 'text' : 'password'" 
                   name="password" 
                   id="password" 
                   ngModel 
@@ -67,6 +66,13 @@
                   [ngClass]="password.invalid && password.touched ? 'border border-danger bg-opacity-10' : ''"
                   placeholder="Nhập mật khẩu..."
                   required />
+                  
+                    <span class="input-group-text" style="cursor:pointer" (click)="handleEyeSlash()">
+                      <i class="fa-regular"
+                        [ngClass]="isEyeSlash ? 'fa-eye' : 'fa-eye-slash'"
+                      ></i>
+                    </span>
+                
               </div>
               <div *ngIf="password.invalid && password.touched" class="invalid-feedback d-block mt-2">
                 <i class="fas fa-exclamation-circle me-1"></i>Vui lòng nhập mật khẩu

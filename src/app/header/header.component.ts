@@ -1,9 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../auth/auth.service';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService as Auth } from '../../service/auth.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Cart, CartItem, UpdateCartItem } from '../../entity/Cart';
 import { Subscription } from 'rxjs/internal/Subscription';
@@ -19,27 +18,29 @@ import { BookService } from '../../service/book.service';
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   txtSearch = '';
   cart: Cart | null = null;
   getCarts: Subscription;
   updateCart: Subscription;
+  cartUpdated: Subscription;
+  authSub: Subscription;
   total: number = 0;
   isAuthenticated = false;
-  isUser: any;
   bookService = inject(BookService);
   titles: string[] = [];
   notifications: string[] = [];
   constructor(
     public authService: AuthService,
     private router: Router,
-    private auth: Auth,
     public cookieService: CookieService,
     public cartService: CartService,
     private http: HttpClient,
   ) {
     this.getCarts = new Subscription();
     this.updateCart = new Subscription();
+    this.cartUpdated = new Subscription();
+    this.authSub = new Subscription();
   }
 
   searchValue(strSearch: string) {
@@ -47,11 +48,28 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.checkAuthStatus().subscribe((isAuth) => {
+    this.authSub = this.authService.isAuthenticated$.subscribe((isAuth) => {
       this.isAuthenticated = isAuth;
-      // this.getCartsUsername();
+      if (isAuth) {
+        this.getCartsUsername();
+      } else {
+        this.cart = null;
+        this.total = 0;
+      }
     });
-    this.isUser = this.auth.isAuthenticated;
+    this.authService.checkAuthStatus().subscribe();
+    this.cartUpdated = this.cartService.cartUpdated$.subscribe(() => {
+      if (this.isAuthenticated) {
+        this.getCartsUsername();
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.getCarts.unsubscribe();
+    this.updateCart.unsubscribe();
+    this.cartUpdated.unsubscribe();
+    this.authSub.unsubscribe();
   }
 
   isClickFormLogin() {
@@ -59,10 +77,9 @@ export class HeaderComponent implements OnInit {
   }
 
   logout() {
-    localStorage.removeItem('username');
     this.http
       .post<any>(
-        'http://localhost:5000/auth/logout',
+        'http://localhost:5000/api/v1/auth/logout',
         {},
         { withCredentials: true },
       )
@@ -71,15 +88,16 @@ export class HeaderComponent implements OnInit {
           showResponseSuccess(v.message);
         },
       });
-    this.auth.logout();
+    this.authService.logout();
     this.router.navigate(['/']);
   }
 
   updateTotal(item: CartItem) {
+    this.recalculateTotal();
     const token = this.authService.getToken();
     const updateItem: UpdateCartItem = {
       cartDto: {
-        username: this.authService.getUsername(),
+        username: this.currentUsername(),
         createAt: this.cart?.createAt!,
       },
       bookName: item.title,
@@ -89,24 +107,38 @@ export class HeaderComponent implements OnInit {
 
     this.updateCart = this.cartService
       .updateCart(this.cart?.cartId!, updateItem, token)
-      .subscribe((data) => {
-        console.log(data);
-      });
-    this.total = this.cart?.cartItems.reduce((acc, item) => {
-      return acc + Number(item.price) * Number(item.quantity);
-    }, 0)!;
+      .subscribe();
   }
 
   getCartsUsername() {
-    const username = localStorage.getItem('username')!;
+    const username = this.currentUsername();
+    if (!username) {
+      return;
+    }
     this.getCarts = this.cartService
       .getCartByUsername(username)
-      .subscribe((data) => {
-        this.cart = data.data ?? this.cart;
-        this.total = this.cart?.cartItems.reduce((acc, item) => {
-          return acc + Number(item.price) * Number(item.quantity);
-        }, 0)!;
+      .subscribe({
+        next: (data) => {
+          this.cart = data?.data ?? null;
+          this.recalculateTotal();
+        },
+        error: () => {
+          this.cart = null;
+          this.total = 0;
+        },
       });
+  }
+
+  private currentUsername(): string {
+    return localStorage.getItem('username') ?? this.authService.getUsername();
+  }
+
+  private recalculateTotal() {
+    this.total =
+      this.cart?.cartItems?.reduce(
+        (acc, item) => acc + Number(item.price) * Number(item.quantity),
+        0,
+      ) ?? 0;
   }
 
   onSearch() {

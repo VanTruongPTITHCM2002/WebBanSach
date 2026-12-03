@@ -3,59 +3,68 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import registerRequest from '../../request/registerRequest';
-import { Route, Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
+import { AuthService } from '../../../service/auth.service';
+import { showResponseFailure, showResponseSuccess } from '../../response/sweetAlert';
+
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [FormsModule, HttpClientModule, CommonModule],
+  imports: [FormsModule, HttpClientModule, CommonModule, RouterLink],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.css'
 })
 export class SignupComponent implements OnInit {
-  constructor(private http:HttpClient, private router:Router,private cookieService:CookieService){}
+  constructor(private http:HttpClient, private router:Router, private authService: AuthService){}
   ngOnInit(): void {
 
   }
-  @Output() toggleMode = new EventEmitter<void>(); // Khai báo EventEmitter
-  isRegisterMode = false;
-  isContinue:boolean = false;
+  @Output() toggleMode = new EventEmitter<void>();
+  isContinue: boolean = false;
   formData: registerRequest = {
     username: '',
     password: '',
     repassword: '',
-  }; 
-  onRegisterMode(form:NgForm) {
-    if(form.invalid){
-      this.isContinue = true;
-      return;
-    }
-    this.isRegisterMode = !this.isRegisterMode;
-   
-  }
+  };
   onToggleMode() {
-    this.toggleMode.emit(); 
+    this.toggleMode.emit();
   }
   onSubmitRegister(form: NgForm) {
-   
-    if (form.valid) {
-      const forms = form.value as registerRequest;
-      this.formData = { ...this.formData, ...forms };
-
-      this.http
-        .post('http://localhost:5000/api/v1/auth/signup', this.formData)
-        .subscribe({
-          next: (v) => console.log(v),
-          error: (e) => console.log(e.error),
-          complete: () => {
-            alert('Đăng ký thành công');
-            this.router.navigate(['/']);
-          },
-        });
-    } else {
-      console.log('Form is invalid');
+    this.isContinue = true;
+    if (form.invalid) {
+      return;
     }
 
+    const forms = form.value as registerRequest;
+    if (forms.password !== forms.repassword) {
+      showResponseFailure('Mật khẩu nhập lại không khớp.');
+      return;
+    }
+
+    this.formData = { ...this.formData, ...forms };
+
+    this.authService.signup(this.formData)
+      .subscribe({
+        next: (v: any) => {
+          if (v?.success === false) {
+            showResponseFailure(v.message ?? 'Đăng ký thất bại');
+            return;
+          }
+          showResponseSuccess(v?.message ?? 'Đăng ký thành công');
+          this.router.navigate(['/']);
+        },
+        error: (e) => showResponseFailure(this.extractErrorMessage(e)),
+      });
+  }
+
+  private extractErrorMessage(e: any): string {
+    const errors = e?.error?.error;
+    if (errors && typeof errors === 'object') {
+      return Object.values(errors).join('\n');
+    }
+    const message = e?.error?.message ?? e?.message ?? 'Đăng ký thất bại';
+    return Array.isArray(message) ? message.join('\n') : message;
   }
 }

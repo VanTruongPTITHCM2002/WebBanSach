@@ -1,0 +1,22 @@
+.payment-option {
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.payment-option:hover {
+  border-color: #c7d2fe !important;
+  background-color: #f8fafc;
+}
+
+.payment-option-active {
+  border-color: #4f46e5 !important;
+  background-color: #eef2ff;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
